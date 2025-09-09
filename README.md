@@ -1,26 +1,39 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Todo App with MongoDB
 
-# Getting Started
+A React Native todo application with MongoDB database storage.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Architecture
 
-## Step 1: Start Metro
+- **Frontend**: React Native app with TypeScript
+- **Backend**: Express.js REST API  
+- **Database**: MongoDB
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Prerequisites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Node.js (v20+)
+- MongoDB installed and running locally
+- React Native development environment set up ([Guide](https://reactnative.dev/docs/set-up-your-environment))
 
-```sh
-# Using npm
+## Setup Instructions
+
+### 1. Start MongoDB
+Make sure MongoDB is running locally on `mongodb://localhost:27017`
+
+### 2. Start Backend Server
+```bash
+cd backend
 npm start
+```
+The API server will run on `http://localhost:3000`
 
-# OR using Yarn
-yarn start
+### 3. Start Metro & React Native App
+
+First, start the Metro dev server:
+```bash
+npm start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Then in a new terminal, run the React Native app:
 
 ### Android
 
@@ -58,11 +71,45 @@ npm run ios
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+If everything is set up correctly, you should see your todo app running in the Android Emulator, iOS Simulator, or your connected device.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## API Endpoints
 
-## Step 3: Modify your app
+- `GET /api/todos` - Get all todos
+- `POST /api/todos` - Create new todo  
+- `PUT /api/todos/:id` - Update todo
+- `DELETE /api/todos/:id` - Delete todo
+- `PATCH /api/todos/:id/toggle` - Toggle todo completion
+
+## Features
+
+- ✅ Add new todos
+- ✅ Mark todos as complete/incomplete
+- ✅ Edit todo titles (long press)
+- ✅ Delete todos
+- ✅ Progress tracking
+- ✅ Persistent storage in MongoDB
+
+## File Structure
+
+```
+├── App.tsx                     # Main React Native app
+├── src/
+│   ├── components/
+│   │   ├── TodoList.tsx       # Main todo list component
+│   │   └── TodoItem.tsx       # Individual todo item
+│   ├── models/
+│   │   └── Todo.ts            # Todo interface
+│   └── services/
+│       └── TodoService.ts     # API service methods
+└── backend/
+    ├── server.js              # Express server
+    ├── models/
+    │   └── Todo.js           # MongoDB schema
+    └── .env                   # Environment variables
+```
+
+## Development Notes
 
 Now that you have successfully run the app, let's make changes!
 
